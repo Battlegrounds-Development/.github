@@ -18,8 +18,7 @@ on:
       - scripts/fleet_report.py
       - .github/workflows/fleet-report.yml
 
-permissions:
-  contents: write # push to the fleet-report branch; all fleet repos are public, so read is implied
+permissions: {} # the job below declares exactly what it needs
 
 concurrency:
   group: fleet-report
@@ -30,11 +29,16 @@ jobs:
     name: Render fleet report
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write # push to the fleet-report branch; all fleet repos are public, so read is implied
     env:
       BRANCH: fleet-report
       OUT: profile/FLEET.md
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Kept on purpose: the last step pushes to the fleet-report branch; no artifacts are uploaded.
+          persist-credentials: true # zizmor: ignore[artipacked] push needs the token; nothing is uploaded
 
       - name: Check out the existing report branch
         run: |
