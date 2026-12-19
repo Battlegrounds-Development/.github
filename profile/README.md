@@ -1,27 +1,38 @@
-# ⚔️ Battlegrounds Development
-The official open-source ecosystem for the **Battlegrounds** Minecraft server. We build modular, high-performance Spigot plugins centered around extraction-style gameplay.
+# Battlegrounds Development
+
+Open-source plugins for the **Battlegrounds** Minecraft server, an extraction-style PvP server running Paper 1.21. Every gameplay system lives in its own plugin on top of a shared core (**BGSCore**). All of them build with Gradle through one set of conventions, run the same CI, and ship tagged releases with a ready-to-download jar.
+
+## Fleet status
+
+| Repo | Description | CI on main | Latest release | Download | Downloads | Open PRs |
+|---|---|---|---|---|---|---|
+| [core](https://github.com/Battlegrounds-Development/core) | BGSCore server plugin and the `core-api` library every plugin compiles against. | [![CI](https://github.com/Battlegrounds-Development/core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/core/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/core?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/core/releases) | [Latest](https://github.com/Battlegrounds-Development/core/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/core/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/core?label=)](https://github.com/Battlegrounds-Development/core/pulls) |
+| [perks](https://github.com/Battlegrounds-Development/perks) | Player progression: perk rarities and character abilities. | [![CI](https://github.com/Battlegrounds-Development/perks/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/perks/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/perks?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/perks/releases) | [Latest](https://github.com/Battlegrounds-Development/perks/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/perks/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/perks?label=)](https://github.com/Battlegrounds-Development/perks/pulls) |
+| [bunker](https://github.com/Battlegrounds-Development/bunker) | Private player bunkers with upgrades, purchases and persistence. | [![CI](https://github.com/Battlegrounds-Development/bunker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/bunker/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/bunker?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/bunker/releases) | [Latest](https://github.com/Battlegrounds-Development/bunker/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/bunker/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/bunker?label=)](https://github.com/Battlegrounds-Development/bunker/pulls) |
+| [reputation](https://github.com/Battlegrounds-Development/reputation) | Dealer reputation: tracks transactions and grants affinity-based permissions. | [![CI](https://github.com/Battlegrounds-Development/reputation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/reputation/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/reputation?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/reputation/releases) | [Latest](https://github.com/Battlegrounds-Development/reputation/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/reputation/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/reputation?label=)](https://github.com/Battlegrounds-Development/reputation/pulls) |
+| [armor](https://github.com/Battlegrounds-Development/armor) | Attribute-based custom armor sets for tactical PvP. | [![CI](https://github.com/Battlegrounds-Development/armor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/armor/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/armor?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/armor/releases) | [Latest](https://github.com/Battlegrounds-Development/armor/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/armor/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/armor?label=)](https://github.com/Battlegrounds-Development/armor/pulls) |
+| [adventure](https://github.com/Battlegrounds-Development/adventure) | Extraction gameplay: map rotations, world bosses, loot tables and match flow. | [![CI](https://github.com/Battlegrounds-Development/adventure/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/adventure/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/adventure?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/adventure/releases) | [Latest](https://github.com/Battlegrounds-Development/adventure/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/adventure/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/adventure?label=)](https://github.com/Battlegrounds-Development/adventure/pulls) |
+| [items](https://github.com/Battlegrounds-Development/items) | Custom tactical items such as Molotovs, grenades and tear gas. | [![CI](https://github.com/Battlegrounds-Development/items/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/items/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/items?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/items/releases) | [Latest](https://github.com/Battlegrounds-Development/items/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/items/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/items?label=)](https://github.com/Battlegrounds-Development/items/pulls) |
+| [slop](https://github.com/Battlegrounds-Development/slop) | Superpower abilities and combat mechanics; pilot repo for the shared pipeline. | [![CI](https://github.com/Battlegrounds-Development/slop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/slop/actions/workflows/ci.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/slop?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/slop/releases) | [Latest](https://github.com/Battlegrounds-Development/slop/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/slop/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/slop?label=)](https://github.com/Battlegrounds-Development/slop/pulls) |
+| [build-logic](https://github.com/Battlegrounds-Development/build-logic) | Shared CI/CD reusable workflows, Gradle convention plugins and version catalog. | [![CI](https://github.com/Battlegrounds-Development/build-logic/actions/workflows/self-test.yml/badge.svg?branch=main)](https://github.com/Battlegrounds-Development/build-logic/actions/workflows/self-test.yml?query=branch%3Amain) | [![Release](https://img.shields.io/github/v/release/Battlegrounds-Development/build-logic?sort=semver&display_name=tag&label=)](https://github.com/Battlegrounds-Development/build-logic/releases) | [Latest](https://github.com/Battlegrounds-Development/build-logic/releases/latest) | ![Downloads](https://img.shields.io/github/downloads/Battlegrounds-Development/build-logic/total?label=) | [![Open PRs](https://img.shields.io/github/issues-pr/Battlegrounds-Development/build-logic?label=)](https://github.com/Battlegrounds-Development/build-logic/pulls) |
+
+The badges above are live. For details badges can't show (release jars and sizes, last CI run, Dependabot PRs, commits not yet released, and drift from the latest `core-api`, convention plugin and workflow versions), see the **[fleet report](https://github.com/Battlegrounds-Development/.github/blob/fleet-report/profile/FLEET.md)**. It is regenerated every 6 hours.
+
+## Install order
+
+1. **[Oraxen](https://oraxen.com)**: custom items and models (a BGSCore dependency).
+2. **[BGSCore](https://github.com/Battlegrounds-Development/core/releases/latest)**: shared services and the bundled `core-api`.
+3. Any gameplay plugins you want (perks, bunker, reputation, armor, adventure, items). Each declares `depend: [BGSCore]`.
+
+Put the jars in `plugins/` and restart the server. Use matching versions: each plugin's release notes name the BGSCore version it was built against.
+
+## For developers
+
+- **Gradle conventions**: plugins apply `me.remag501.bgs.paper-plugin` and compile against `me.remag501:core-api` (from GitHub Packages). See [docs/gradle-conventions.md](https://github.com/Battlegrounds-Development/build-logic/blob/main/docs/gradle-conventions.md).
+- **CI/CD**: every repo calls the reusable workflows in build-logic (`ci.yml` / `release.yml` `@v2`). Inputs, permissions and the PR summary comment are documented in the [build-logic README](https://github.com/Battlegrounds-Development/build-logic#reusable-workflows).
+- **Releasing**: versions come only from tags. Push `vX.Y.Z` (or `vX.Y.Z-rc.N` for a pre-release) on `main`; the release workflow builds, publishes, and attaches the jar to a GitHub Release.
+- **Contributing**: open a PR against `main`. CI posts a single summary comment with build, test, coverage and security results. PRs merge by rebase.
 
 ---
 
-### 🏛️ The Core Framework
-* **[core-api](https://github.com/Battlegrounds-Development/core-api)** (Public)  
-    The primary integration point for the Battlegrounds ecosystem. Provides access to global services, player data, and cross-module communication. **Developers should depend on this module.**
-* **core** 
-    The internal implementation and engine of the server.
-
-### 🎮 Gameplay & Mechanics
-* **[adventure](https://github.com/Battlegrounds-Development/adventure)** The extraction engine: handles map rotations, world bosses, loot tables, and match flow.
-* **[bunker](https://github.com/Battlegrounds-Development/bunker)** Private player instances. Supports upgrades, purchasing systems, and persistence.
-* **[armor](https://github.com/Battlegrounds-Development/armor)** Custom attribute-based armor sets designed for tactical PvP.
-
-### 🎒 Systems & Economy
-* **[items](https://github.com/Battlegrounds-Development/items)** Framework for custom tactical items including Molotovs, Grenades, and Tear Gas.
-* **[reputation](https://github.com/Battlegrounds-Development/reputation)** Dynamic dealer system. Tracks player transactions and scales permissions based on NPC affinity.
-* **[perks](https://github.com/Battlegrounds-Development/perks)** Player progression through rarities and specialized character abilities.
-
----
-
-### 🛠️ Developer Information
-If you are looking to build a module for Battlegrounds, please refer to the **[core-api](https://github.com/Battlegrounds-Development/core-api)** documentation. All public repositories are maintained as mirrors of our internal development branches.
-
-[Discord] | [Server IP: play.bgsmc.us]
+Server: `play.bgsmc.us`
