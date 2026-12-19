@@ -1,0 +1,70 @@
+name: Fleet report
+
+# Regenerates profile/FLEET.md (release, CI, PR and version-drift status for
+# every repo in the org) and commits it to the `fleet-report` branch.
+#
+# Why a separate branch: `main` of this repo is covered by the
+# "Main Branch Protection" ruleset (PR required, linear history, no bypass),
+# so the bot cannot push to it. `fleet-report` is outside the ruleset, holds
+# only generated output, and the org profile links to the file there.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fleet_report.py
+      - .github/workflows/fleet-report.yml
+
+permissions:
+  contents: write # push to the fleet-report branch; all fleet repos are public, so read is implied
+
+concurrency:
+  group: fleet-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Render fleet report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: fleet-report
+      OUT: profile/FLEET.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out the existing report branch
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$BRANCH"
+            git worktree add "$RUNNER_TEMP/report" FETCH_HEAD
+            git -C "$RUNNER_TEMP/report" switch -c "$BRANCH"
+          else
+            # First run: start an orphan branch that holds only generated files.
+            git worktree add --detach "$RUNNER_TEMP/report"
+            git -C "$RUNNER_TEMP/report" checkout --orphan "$BRANCH"
+            git -C "$RUNNER_TEMP/report" rm -rfq .
+          fi
+
+      - name: Render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/fleet_report.py --output "$RUNNER_TEMP/report/$OUT"
+          cat "$RUNNER_TEMP/report/$OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit if changed
+        working-directory: ${{ runner.temp }}/report
+        run: |
+          git add "$OUT"
+          if git diff --cached --quiet; then
+            echo "No changes to $OUT."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(fleet): refresh fleet report [skip ci]"
+          git push origin "HEAD:$BRANCH"
